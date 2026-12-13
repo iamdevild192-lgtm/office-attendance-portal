@@ -1,0 +1,359 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated GeoShift user profile metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["employee", "manager"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Staff member attendance and geofence assignment record.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "initials": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "zone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "accuracy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "clockIn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "hours": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "status": {
+          "type": "string",
+          "enum": ["in", "break", "out"]
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "device": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "schedule": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "name",
+        "initials",
+        "role",
+        "branch",
+        "email",
+        "phone",
+        "zone",
+        "accuracy",
+        "clockIn",
+        "hours",
+        "status",
+        "locked",
+        "device",
+        "schedule",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AttendanceLog": {
+      "title": "AttendanceLog",
+      "description": "Timestamped clock-in, break, or clock-out punch event.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "employeeId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "timeStr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "dateStr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "zone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "employeeId",
+        "title",
+        "detail",
+        "icon",
+        "timeStr",
+        "dateStr",
+        "zone",
+        "createdAt"
+      ]
+    },
+    "LocationZone": {
+      "title": "LocationZone",
+      "description": "Configured geofence boundary zone for a branch.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "radiusMeters": {
+          "type": "number"
+        },
+        "lat": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "lng": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "name",
+        "branch",
+        "radiusMeters",
+        "lat",
+        "lng",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShiftSchedule": {
+      "title": "ShiftSchedule",
+      "description": "Assigned shift schedule template for a branch zone.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "zone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "durationLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "assignedCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "name",
+        "branch",
+        "zone",
+        "startTime",
+        "endTime",
+        "durationLabel",
+        "assignedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document keyed by Firebase Auth UID."
+    },
+    "/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Employee roster and live check-in state scoped to ownerUid."
+    },
+    "/attendanceLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AttendanceLog" },
+      "description": "Attendance punch events scoped to ownerUid."
+    },
+    "/zones/{zoneId}": {
+      "schema": { "$ref": "#/entities/LocationZone" },
+      "description": "Geofence location zones scoped to ownerUid."
+    },
+    "/shifts/{shiftId}": {
+      "schema": { "$ref": "#/entities/ShiftSchedule" },
+      "description": "Shift schedule definitions scoped to ownerUid."
+    }
+  }
+}

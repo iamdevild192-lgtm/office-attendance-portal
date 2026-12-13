@@ -1,0 +1,563 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manager Admin — Employee Attendance — GeoShift</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="29ac918b901d9627===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#BA0035',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E21E49',
+        'light-on-secondary-container': '#FFFFFF',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F7F9',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#F4F7F9',
+        'light-on-surface': '#1A1B23',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EEF2F6',
+        'light-surface-container': '#E5EAF0',
+        'light-surface-container-high': '#DCE2EA',
+        'light-surface-container-highest': '#D2D9E3',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#FFB3B6',
+        'dark-on-secondary': '#68001A',
+        'dark-secondary-container': '#CC003C',
+        'dark-on-secondary-container': '#FFDCDC',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full flex flex-col lg:flex-row bg-light-surface">
+
+    <!-- Persistent Left Sidebar (Desktop) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between min-h-0 lg:min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">where_to_vote</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">GeoShift</span>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Manager Admin</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Admin navigation" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="#attendance" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Attendance &amp; Staff</span>
+          </a>
+          <a href="#zones" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Location Zones</span>
+          </a>
+          <a href="#schedules" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Shift Schedules</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Manager Profile Footer -->
+      <div class="hidden lg:flex items-center gap-gutter-sm p-gutter-md border-t border-light-outline-variant">
+        <div class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center shrink-0">
+          <span class="font-headline text-label-md" data-design-text-token="label-md">MV</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-body text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Marcus Vance</span>
+          <span class="font-body text-label-md text-light-on-surface-variant truncate" data-design-text-token="label-md">Operations Lead</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Employee Attendance &amp; Records</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Sunday, Dec 13, 2026 • Live geofence check-ins across all branches</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-add-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded px-gutter-md py-gutter-sm min-h-[44px] transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Employee</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+
+        <!-- Summary Metrics Grid -->
+        <section aria-label="Attendance summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Employees</span>
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">groups</span>
+            </div>
+            <span id="metric-total" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">6</span>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Checked In (In Zone)</span>
+              <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+            </div>
+            <span id="metric-checked-in" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">3</span>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">On Break / Off Duty</span>
+              <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">schedule</span>
+            </div>
+            <span id="metric-off" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">2</span>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Locked IDs</span>
+              <span class="material-symbols-outlined text-[20px] text-light-error" aria-hidden="true">lock</span>
+            </div>
+            <span id="metric-locked" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">1</span>
+          </article>
+        </section>
+
+        <!-- Search & Filter Toolbar -->
+        <section aria-label="Filter employee records" class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="relative flex-1 min-w-[240px] max-w-md">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="search-input" type="search" placeholder="Search by name, ID, or zone..." aria-label="Search employees" class="w-full bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant rounded pl-10 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="flex items-center gap-gutter-xs" role="group" aria-label="Status filter">
+            <button type="button" data-filter="all" class="filter-btn bg-light-primary text-light-on-primary rounded-full px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change">All</button>
+            <button type="button" data-filter="in" class="filter-btn bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low rounded-full px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change">Checked In</button>
+            <button type="button" data-filter="locked" class="filter-btn bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low rounded-full px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change">Locked IDs</button>
+          </div>
+        </section>
+
+        <!-- Employee Attendance & Management Table -->
+        <section aria-label="All employees record">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Employee</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Employee ID</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Verified Location</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Clock In / Hours</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Status</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right" data-design-text-token="label-md">Admin Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="employee-table-body" class="divide-y divide-light-outline-variant">
+                  <!-- Populated and updated by script -->
+                </tbody>
+              </table>
+            </div>
+
+            <div id="empty-state" hidden class="p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant" aria-hidden="true">person_search</span>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">No matching employee records found.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Employee Modal -->
+  <div id="add-employee-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-on-surface/40" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Add New Employee</h2>
+        <button id="close-modal-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close modal" class="inline-flex items-center justify-center bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low rounded w-9 h-9">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="add-employee-form" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="emp-name" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full Name</label>
+          <input id="emp-name" type="text" required placeholder="e.g. Elena Rostova" class="w-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded px-gutter-sm py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="emp-id" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Employee ID</label>
+            <input id="emp-id" type="text" required placeholder="e.g. EMP-1092" class="w-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded px-gutter-sm py-gutter-sm font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="emp-role" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Department / Role</label>
+            <input id="emp-role" type="text" required placeholder="e.g. Field Ops" class="w-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded px-gutter-sm py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="emp-zone" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Assigned Geofence Zone</label>
+          <select id="emp-zone" class="w-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded px-gutter-sm py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="HQ Northgate Zone">HQ Northgate Zone (Branch #04)</option>
+            <option value="Riverside Clinic">Riverside Clinic (Branch #02)</option>
+            <option value="Southside Depot">Southside Depot (Branch #07)</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button id="cancel-modal-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low rounded px-gutter-md py-gutter-sm min-h-[40px] font-label text-label-lg">
+            Cancel
+          </button>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="bg-light-primary text-light-on-primary hover:bg-light-primary-container rounded px-gutter-md py-gutter-sm min-h-[40px] font-label text-label-lg">
+            Save Employee
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var employees = [
+        { id: 'EMP-1042', name: 'Nadia Rahman', initials: 'NR', role: 'Field Ops • Branch #04', zone: 'HQ Northgate Zone', accuracy: '12m GPS', clockIn: '08:28', hours: '4h 15m', status: 'in', locked: false },
+        { id: 'EMP-1018', name: 'Mateo Silva', initials: 'MS', role: 'Logistics • Branch #07', zone: 'Southside Depot', accuracy: '9m GPS', clockIn: '07:55', hours: '4h 48m', status: 'in', locked: false },
+        { id: 'EMP-1054', name: 'Priya Nair', initials: 'PN', role: 'Front Desk • Branch #02', zone: 'Riverside Clinic', accuracy: '14m GPS', clockIn: '08:32', hours: '4h 11m', status: 'in', locked: false },
+        { id: 'EMP-1061', name: 'Devon Brooks', initials: 'DB', role: 'Inventory • Branch #04', zone: 'HQ Northgate Zone', accuracy: '18m GPS', clockIn: '08:05', hours: '3h 40m', status: 'break', locked: false },
+        { id: 'EMP-1033', name: 'Hannah Cho', initials: 'HC', role: 'Shift Lead • Branch #02', zone: 'Riverside Clinic', accuracy: '--', clockIn: '--:--', hours: '0h 00m', status: 'out', locked: false },
+        { id: 'EMP-1009', name: 'Tariq Al-Mansoor', initials: 'TA', role: 'Driver • Branch #07', zone: 'Southside Depot', accuracy: 'Locked', clockIn: '--:--', hours: '0h 00m', status: 'out', locked: true }
+      ];
+
+      var activeFilter = 'all';
+      var searchQuery = '';
+
+      var tbody = document.getElementById('employee-table-body');
+      var emptyState = document.getElementById('empty-state');
+      var searchInput = document.getElementById('search-input');
+      var filterBtns = document.querySelectorAll('.filter-btn');
+
+      var metricTotal = document.getElementById('metric-total');
+      var metricIn = document.getElementById('metric-checked-in');
+      var metricOff = document.getElementById('metric-off');
+      var metricLocked = document.getElementById('metric-locked');
+
+      var modal = document.getElementById('add-employee-modal');
+      var openModalBtn = document.getElementById('open-add-modal-btn');
+      var closeModalBtn = document.getElementById('close-modal-btn');
+      var cancelModalBtn = document.getElementById('cancel-modal-btn');
+      var addForm = document.getElementById('add-employee-form');
+
+      function updateMetrics() {
+        metricTotal.textContent = employees.length;
+        metricIn.textContent = employees.filter(function (e) { return !e.locked && e.status === 'in'; }).length;
+        metricOff.textContent = employees.filter(function (e) { return !e.locked && (e.status === 'break' || e.status === 'out'); }).length;
+        metricLocked.textContent = employees.filter(function (e) { return e.locked; }).length;
+      }
+
+      function renderBadge(emp) {
+        if (emp.locked) {
+          return '<span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs bg-light-error-container text-light-on-error-container rounded-full px-gutter-sm py-gutter-xs"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">lock</span><span class="font-label text-label-md" data-design-text-token="label-md">ID Locked</span></span>';
+        }
+        if (emp.status === 'in') {
+          return '<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs bg-success-container text-on-success-container rounded-full px-gutter-sm py-gutter-xs"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">check_circle</span><span class="font-label text-label-md" data-design-text-token="label-md">Checked In</span></span>';
+        }
+        if (emp.status === 'break') {
+          return '<span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs bg-warning-container text-on-warning-container rounded-full px-gutter-sm py-gutter-xs"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">coffee</span><span class="font-label text-label-md" data-design-text-token="label-md">On Break</span></span>';
+        }
+        return '<span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs bg-light-surface-container text-light-on-surface-variant rounded-full px-gutter-sm py-gutter-xs"><span class="font-label text-label-md" data-design-text-token="label-md">Checked Out</span></span>';
+      }
+
+      function renderTable() {
+        var filtered = employees.filter(function (emp) {
+          var matchesFilter = true;
+          if (activeFilter === 'in') matchesFilter = !emp.locked && emp.status === 'in';
+          if (activeFilter === 'locked') matchesFilter = emp.locked;
+
+          var q = searchQuery.trim().toLowerCase();
+          var matchesSearch = !q ||
+            emp.name.toLowerCase().indexOf(q) !== -1 ||
+            emp.id.toLowerCase().indexOf(q) !== -1 ||
+            emp.zone.toLowerCase().indexOf(q) !== -1;
+
+          return matchesFilter && matchesSearch;
+        });
+
+        tbody.innerHTML = '';
+        emptyState.hidden = filtered.length > 0;
+
+        filtered.forEach(function (emp) {
+          var tr = document.createElement('tr');
+          tr.className = 'hover:bg-light-surface-container-low transition-colors duration-state-change';
+
+          var lockBtnLabel = emp.locked ? 'Unlock ID' : 'Lock ID';
+          var lockBtnIcon = emp.locked ? 'lock_open' : 'lock';
+          var lockBtnClass = emp.locked
+            ? 'inline-flex items-center gap-gutter-xs bg-light-primary text-light-on-primary hover:bg-light-primary-container rounded px-gutter-sm py-gutter-xs font-label text-label-md transition-colors duration-state-change'
+            : 'inline-flex items-center gap-gutter-xs bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container rounded px-gutter-sm py-gutter-xs font-label text-label-md transition-colors duration-state-change';
+
+          tr.innerHTML =
+            '<td class="px-gutter-md py-gutter-sm">' +
+              '<div class="flex items-center gap-gutter-sm">' +
+                '<div class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center shrink-0">' +
+                  '<span class="font-headline text-label-md" data-design-text-token="label-md">' + emp.initials + '</span>' +
+                '</div>' +
+                '<div class="flex flex-col">' +
+                  '<span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">' + emp.name + '</span>' +
+                  '<span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">' + emp.role + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</td>' +
+            '<td class="px-gutter-md py-gutter-sm">' +
+              '<span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">' + emp.id + '</span>' +
+            '</td>' +
+            '<td class="px-gutter-md py-gutter-sm">' +
+              '<div class="flex flex-col">' +
+                '<span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">' + emp.zone + '</span>' +
+                '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + emp.accuracy + '</span>' +
+              '</div>' +
+            '</td>' +
+            '<td class="px-gutter-md py-gutter-sm">' +
+              '<div class="flex flex-col">' +
+                '<span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">' + emp.clockIn + '</span>' +
+                '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + emp.hours + '</span>' +
+              '</div>' +
+            '</td>' +
+            '<td class="px-gutter-md py-gutter-sm">' + renderBadge(emp) + '</td>' +
+            '<td class="px-gutter-md py-gutter-sm text-right">' +
+              '<div class="inline-flex items-center justify-end gap-gutter-xs">' +
+                '<button type="button" data-action="toggle-lock" data-emp-id="' + emp.id + '" class="' + lockBtnClass + '">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">' + lockBtnIcon + '</span>' +
+                  '<span data-design-text-token="label-md">' + lockBtnLabel + '</span>' +
+                '</button>' +
+                '<button type="button" data-action="remove" data-emp-id="' + emp.id + '" aria-label="Remove ' + emp.name + '" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-lowest text-light-secondary border border-light-outline-variant hover:bg-light-error-container hover:text-light-on-error-container rounded px-gutter-sm py-gutter-xs font-label text-label-md transition-colors duration-state-change">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_remove</span>' +
+                  '<span data-design-text-token="label-md">Remove</span>' +
+                '</button>' +
+              '</div>' +
+            '</td>';
+
+          tbody.appendChild(tr);
+        });
+
+        updateMetrics();
+      }
+
+      tbody.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+        var empId = btn.getAttribute('data-emp-id');
+
+        if (action === 'toggle-lock') {
+          employees = employees.map(function (emp) {
+            if (emp.id === empId) {
+              emp.locked = !emp.locked;
+              if (emp.locked) {
+                emp.accuracy = 'Locked';
+              } else {
+                emp.accuracy = emp.status === 'out' ? '--' : '12m GPS';
+              }
+            }
+            return emp;
+          });
+          renderTable();
+        } else if (action === 'remove') {
+          employees = employees.filter(function (emp) { return emp.id !== empId; });
+          renderTable();
+        }
+      });
+
+      searchInput.addEventListener('input', function () {
+        searchQuery = searchInput.value;
+        renderTable();
+      });
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            var isSelected = b === btn;
+            b.className = isSelected
+              ? 'filter-btn bg-light-primary text-light-on-primary rounded-full px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change'
+              : 'filter-btn bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low rounded-full px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change';
+          });
+          renderTable();
+        });
+      });
+
+      openModalBtn.addEventListener('click', function () {
+        modal.hidden = false;
+      });
+
+      function closeModal() {
+        modal.hidden = true;
+        addForm.reset();
+      }
+
+      closeModalBtn.addEventListener('click', closeModal);
+      cancelModalBtn.addEventListener('click', closeModal);
+
+      addForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('emp-name').value.trim();
+        var id = document.getElementById('emp-id').value.trim().toUpperCase();
+        var role = document.getElementById('emp-role').value.trim();
+        var zone = document.getElementById('emp-zone').value;
+        if (!name || !id) return;
+
+        var parts = name.split(/\s+/);
+        var initials = (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+
+        employees.unshift({
+          id: id,
+          name: name,
+          initials: initials,
+          role: role || 'Staff',
+          zone: zone,
+          accuracy: '--',
+          clockIn: '--:--',
+          hours: '0h 00m',
+          status: 'out',
+          locked: false
+        });
+        closeModal();
+        renderTable();
+      });
+
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

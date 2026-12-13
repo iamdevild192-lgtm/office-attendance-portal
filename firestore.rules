@@ -1,0 +1,259 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core helper primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'iamdevild192@gmail.com'
+      );
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Validation Blueprints
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.role in ['employee', 'manager']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEmployee(data) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'name', 'initials', 'role', 'branch',
+          'email', 'phone', 'zone', 'accuracy', 'clockIn', 'hours',
+          'status', 'locked', 'device', 'schedule', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'name', 'initials', 'role', 'branch',
+          'email', 'phone', 'zone', 'accuracy', 'clockIn', 'hours',
+          'status', 'locked', 'device', 'schedule', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id.size() >= 2 && data.id.size() <= 32 && data.id.matches('^[A-Za-z0-9_\\-]+$')
+        && isValidId(data.ownerUid)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.initials is string && data.initials.size() >= 1 && data.initials.size() <= 4
+        && data.role is string && data.role.size() >= 1 && data.role.size() <= 100
+        && data.branch is string && data.branch.size() >= 1 && data.branch.size() <= 64
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
+        && data.phone is string && data.phone.size() >= 3 && data.phone.size() <= 40
+        && data.zone is string && data.zone.size() >= 1 && data.zone.size() <= 100
+        && data.accuracy is string && data.accuracy.size() >= 1 && data.accuracy.size() <= 32
+        && data.clockIn is string && data.clockIn.size() >= 1 && data.clockIn.size() <= 16
+        && data.hours is string && data.hours.size() >= 1 && data.hours.size() <= 24
+        && data.status in ['in', 'break', 'out']
+        && data.locked is bool
+        && data.device is string && data.device.size() >= 1 && data.device.size() <= 80
+        && data.schedule is string && data.schedule.size() >= 1 && data.schedule.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAttendanceLog(data) {
+      return data.keys().hasAll([
+          'ownerUid', 'employeeId', 'title', 'detail', 'icon', 'timeStr', 'dateStr', 'zone', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid', 'employeeId', 'title', 'detail', 'icon', 'timeStr', 'dateStr', 'zone', 'createdAt'
+        ])
+        && isValidId(data.ownerUid)
+        && data.employeeId is string && data.employeeId.size() >= 2 && data.employeeId.size() <= 32 && data.employeeId.matches('^[A-Za-z0-9_\\-]+$')
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 80
+        && data.detail is string && data.detail.size() >= 1 && data.detail.size() <= 160
+        && data.icon is string && data.icon.size() >= 1 && data.icon.size() <= 32
+        && data.timeStr is string && data.timeStr.size() >= 1 && data.timeStr.size() <= 16
+        && data.dateStr is string && data.dateStr.size() >= 1 && data.dateStr.size() <= 32
+        && data.zone is string && data.zone.size() >= 1 && data.zone.size() <= 100
+        && data.createdAt is timestamp;
+    }
+
+    function isValidZone(data) {
+      return data.keys().hasAll([
+          'ownerUid', 'name', 'branch', 'radiusMeters', 'lat', 'lng', 'active', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid', 'name', 'branch', 'radiusMeters', 'lat', 'lng', 'active', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerUid)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.branch is string && data.branch.size() >= 1 && data.branch.size() <= 64
+        && (data.radiusMeters is int || data.radiusMeters is float) && data.radiusMeters >= 25 && data.radiusMeters <= 5000
+        && data.lat is string && data.lat.size() >= 1 && data.lat.size() <= 32
+        && data.lng is string && data.lng.size() >= 1 && data.lng.size() <= 32
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidShift(data) {
+      return data.keys().hasAll([
+          'ownerUid', 'name', 'branch', 'zone', 'startTime', 'endTime', 'durationLabel', 'assignedCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid', 'name', 'branch', 'zone', 'startTime', 'endTime', 'durationLabel', 'assignedCount', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerUid)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.branch is string && data.branch.size() >= 1 && data.branch.size() <= 64
+        && data.zone is string && data.zone.size() >= 1 && data.zone.size() <= 100
+        && data.startTime is string && data.startTime.size() >= 1 && data.startTime.size() <= 16
+        && data.endTime is string && data.endTime.size() >= 1 && data.endTime.size() <= 16
+        && data.durationLabel is string && data.durationLabel.size() >= 1 && data.durationLabel.size() <= 32
+        && (data.assignedCount is int || data.assignedCount is float) && data.assignedCount >= 0 && data.assignedCount <= 10000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Admins registry (read-only via client; managed server-side/console)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isOwner(adminId);
+      allow list, create, update, delete: if false;
+    }
+
+    // User Profiles
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isVerified()
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().role == 'employee'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerified()
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // Employees Roster
+    match /employees/{employeeId} {
+      allow get: if isValidId(employeeId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isOwner(resource.data.ownerUid) || isAdmin());
+      allow create: if isValidId(employeeId)
+        && isVerified()
+        && isValidEmployee(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(employeeId)
+        && isVerified()
+        && isValidEmployee(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (isOwner(existing().ownerUid) || isAdmin())
+        && (
+          // Action: Check-In / Break / Clock-Out Punch
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'clockIn', 'hours', 'accuracy', 'updatedAt']) ||
+          // Action: Lock / Unlock ID
+          incoming().diff(existing()).affectedKeys().hasOnly(['locked', 'accuracy', 'updatedAt']) ||
+          // Action: Update Zone / Schedule
+          incoming().diff(existing()).affectedKeys().hasOnly(['zone', 'branch', 'schedule', 'updatedAt'])
+        );
+      allow delete: if isValidId(employeeId) && isVerified() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    // Attendance Logs (Append & Cleanup)
+    match /attendanceLogs/{logId} {
+      allow get: if isValidId(logId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isOwner(resource.data.ownerUid) || isAdmin());
+      allow create: if isValidId(logId)
+        && isVerified()
+        && isValidAttendanceLog(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(logId) && isVerified() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    // Location Zones
+    match /zones/{zoneId} {
+      allow get: if isValidId(zoneId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isOwner(resource.data.ownerUid) || isAdmin());
+      allow create: if isValidId(zoneId)
+        && isVerified()
+        && isValidZone(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(zoneId)
+        && isVerified()
+        && isValidZone(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (isOwner(existing().ownerUid) || isAdmin())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'branch', 'radiusMeters', 'lat', 'lng', 'active', 'updatedAt']);
+      allow delete: if isValidId(zoneId) && isVerified() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    // Shift Schedules
+    match /shifts/{shiftId} {
+      allow get: if isValidId(shiftId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isOwner(resource.data.ownerUid) || isAdmin());
+      allow create: if isValidId(shiftId)
+        && isVerified()
+        && isValidShift(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(shiftId)
+        && isVerified()
+        && isValidShift(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (isOwner(existing().ownerUid) || isAdmin())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'branch', 'zone', 'startTime', 'endTime', 'durationLabel', 'assignedCount', 'updatedAt']);
+      allow delete: if isValidId(shiftId) && isVerified() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+  }
+}

@@ -1,0 +1,458 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Check-In Home — GeoShift</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="29ac918b901d9627===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#BA0035',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E21E49',
+        'light-on-secondary-container': '#FFFFFF',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F7F9',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#F4F7F9',
+        'light-on-surface': '#1A1B23',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EEF2F6',
+        'light-surface-container': '#E5EAF0',
+        'light-surface-container-high': '#DCE2EA',
+        'light-surface-container-highest': '#D2D9E3',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#FFB3B6',
+        'dark-on-secondary': '#68001A',
+        'dark-secondary-container': '#CC003C',
+        'dark-on-secondary-container': '#FFDCDC',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="font-headline text-label-lg" data-design-text-token="label-lg">NR</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Nadia Rahman</span>
+            <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Branch #04 • Field Ops</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant bg-light-surface-container-low border border-light-outline-variant rounded px-gutter-sm py-gutter-xs tabular-nums" data-design-text-token="mono-sm">Dec 13</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Split Location Map / Geofence Verification Banner -->
+      <section aria-label="Location verification">
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded overflow-hidden flex flex-col">
+          <!-- Top Split: Geofence Schematic Map -->
+          <div class="relative bg-light-surface-container-low border-b border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+            <!-- SVG Geofence Radar Graphic -->
+            <div class="relative w-24 h-24 shrink-0 rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 96 96" class="w-full h-full" aria-hidden="true">
+                <!-- Subtle street grid -->
+                <path d="M0 24 H96 M0 48 H96 M0 72 H96 M24 0 V96 M48 0 V96 M72 0 V96" stroke="#DCE2EA" stroke-width="1" fill="none"></path>
+                <!-- Geofence 150m radius ring -->
+                <circle cx="48" cy="48" r="32" fill="#DCFCE7" fill-opacity="0.55" stroke="#15803D" stroke-width="1.5" stroke-dasharray="4 3"></circle>
+                <!-- Branch center pin -->
+                <circle cx="48" cy="48" r="4" fill="#1D4ED8"></circle>
+                <!-- Employee live GPS dot -->
+                <circle id="gps-dot" cx="56" cy="42" r="5" fill="#15803D" stroke="#FFFFFF" stroke-width="2"></circle>
+              </svg>
+            </div>
+
+            <!-- Right Split: Zone Status & Coordinates -->
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span id="zone-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs bg-success-container text-on-success-container rounded-full px-gutter-sm py-gutter-xs">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Inside HQ Zone</span>
+                </span>
+
+                <!-- Refresh GPS Button -->
+                <button id="refresh-gps-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Refresh GPS location" class="inline-flex items-center justify-center bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded w-9 h-9 shrink-0 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
+                </button>
+              </div>
+
+              <h1 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">HQ Northgate Zone</h1>
+              <p id="gps-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">12m accuracy • 150m radius</p>
+            </div>
+          </div>
+
+          <!-- Bottom Strip: Live Location Readout -->
+          <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm bg-light-surface-container-lowest">
+            <div class="flex items-center gap-gutter-xs min-w-0">
+              <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">location_on</span>
+              <span id="gps-coords" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums truncate" data-design-text-token="mono-sm">37.7897° N, 122.3972° W</span>
+            </div>
+            <span id="gps-updated" class="font-label text-label-md text-light-on-surface-variant shrink-0" data-design-text-token="label-md">Verified just now</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Primary Check-In Action Card -->
+      <section aria-label="Daily shift check-in">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Morning Shift</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Scheduled 08:30 – 17:00 • 8h 30m</p>
+            </div>
+            <span id="shift-status-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs bg-light-surface-container text-light-on-surface-variant rounded-full px-gutter-sm py-gutter-xs shrink-0">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Checked Out</span>
+            </span>
+          </header>
+
+          <!-- Live Shift Timer Display -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Active Shift Time</span>
+              <span id="shift-timer" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">00:00:00</span>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Clocked In</span>
+              <span id="clockin-time" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">--:--</span>
+            </div>
+          </div>
+
+          <!-- Primary & Secondary Action Buttons -->
+          <footer class="flex flex-col gap-gutter-sm">
+            <button id="primary-punch-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded px-gutter-lg py-gutter-sm min-h-[48px] transition-colors duration-state-change ease-state-change">
+              <span id="primary-punch-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">login</span>
+              <span id="primary-punch-label" class="font-label text-label-lg" data-design-text-token="label-lg">Clock In Now</span>
+            </button>
+
+            <button id="break-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" hidden class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded px-gutter-md py-gutter-sm min-h-[44px] transition-colors duration-state-change ease-state-change">
+              <span id="break-btn-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">coffee</span>
+              <span id="break-btn-label" class="font-label text-label-lg" data-design-text-token="label-lg">Take Break</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Expandable Today's Attendance Log -->
+      <section aria-label="Today&#39;s attendance log">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
+          <div id="log-toggle" role="button" tabindex="0" aria-expanded="true" aria-controls="log-list" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="p-gutter-md flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Today&#39;s Attendance Log</h3>
+              <p id="log-summary" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">1 scheduled entry • Ready to clock in</p>
+            </div>
+            <span id="log-chevron" class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">expand_less</span>
+          </div>
+
+          <div id="log-list" class="border-t border-light-outline-variant divide-y divide-light-outline-variant">
+            <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">schedule</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Morning Shift Assigned</span>
+                  <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">HQ Northgate Zone (150m)</span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">08:30</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed 4-Tab Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="grid grid-cols-4 items-center">
+        <a href="#checkin" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">where_to_vote</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Check In</span>
+        </a>
+        <a href="#history" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">History</span>
+        </a>
+        <a href="#schedule" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_today</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Schedule</span>
+        </a>
+        <a href="#profile" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Profile</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var state = 'out'; // 'out' | 'in' | 'break'
+      var elapsedSeconds = 0;
+      var timerId = null;
+      var punchCount = 0;
+
+      var primaryBtn = document.getElementById('primary-punch-btn');
+      var primaryIcon = document.getElementById('primary-punch-icon');
+      var primaryLabel = document.getElementById('primary-punch-label');
+      var breakBtn = document.getElementById('break-btn');
+      var breakIcon = document.getElementById('break-btn-icon');
+      var breakLabel = document.getElementById('break-btn-label');
+      var statusBadge = document.getElementById('shift-status-badge');
+      var timerEl = document.getElementById('shift-timer');
+      var clockinEl = document.getElementById('clockin-time');
+      var logToggle = document.getElementById('log-toggle');
+      var logList = document.getElementById('log-list');
+      var logChevron = document.getElementById('log-chevron');
+      var logSummary = document.getElementById('log-summary');
+      var refreshGpsBtn = document.getElementById('refresh-gps-btn');
+      var gpsMeta = document.getElementById('gps-meta');
+      var gpsUpdated = document.getElementById('gps-updated');
+
+      function formatDuration(sec) {
+        var h = String(Math.floor(sec / 3600)).padStart(2, '0');
+        var m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+        var s = String(sec % 60).padStart(2, '0');
+        return h + ':' + m + ':' + s;
+      }
+
+      function currentTimeStr() {
+        var now = new Date();
+        return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      }
+
+      function addLogEntry(title, detail, iconName, timeStr) {
+        punchCount += 1;
+        var row = document.createElement('div');
+        row.className = 'px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm';
+        row.innerHTML =
+          '<div class="flex items-center gap-gutter-sm min-w-0">' +
+          '<span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">' + iconName + '</span>' +
+          '<div class="flex flex-col min-w-0">' +
+          '<span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">' + title + '</span>' +
+          '<span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">' + detail + '</span>' +
+          '</div></div>' +
+          '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">' + timeStr + '</span>';
+        logList.insertBefore(row, logList.firstChild);
+        logSummary.textContent = punchCount + (punchCount === 1 ? ' punch' : ' punches') + ' recorded today';
+      }
+
+      function startTimer() {
+        if (timerId) return;
+        timerId = setInterval(function () {
+          elapsedSeconds += 1;
+          timerEl.textContent = formatDuration(elapsedSeconds);
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function renderState() {
+        if (state === 'out') {
+          statusBadge.className = 'inline-flex items-center gap-gutter-xs bg-light-surface-container text-light-on-surface-variant rounded-full px-gutter-sm py-gutter-xs shrink-0';
+          statusBadge.innerHTML = '<span class="font-label text-label-md" data-design-text-token="label-md">Checked Out</span>';
+          primaryBtn.className = 'w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded px-gutter-lg py-gutter-sm min-h-[48px] transition-colors duration-state-change ease-state-change';
+          primaryIcon.textContent = 'login';
+          primaryLabel.textContent = 'Clock In Now';
+          breakBtn.hidden = true;
+        } else if (state === 'in') {
+          statusBadge.className = 'inline-flex items-center gap-gutter-xs bg-success-container text-on-success-container rounded-full px-gutter-sm py-gutter-xs shrink-0';
+          statusBadge.innerHTML = '<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">check_circle</span><span class="font-label text-label-md" data-design-text-token="label-md">Checked In</span>';
+          primaryBtn.className = 'w-full inline-flex items-center justify-center gap-gutter-sm bg-light-secondary text-light-on-secondary hover:bg-light-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary rounded px-gutter-lg py-gutter-sm min-h-[48px] transition-colors duration-state-change ease-state-change';
+          primaryIcon.textContent = 'logout';
+          primaryLabel.textContent = 'Clock Out';
+          breakBtn.hidden = false;
+          breakIcon.textContent = 'coffee';
+          breakLabel.textContent = 'Take Break';
+        } else if (state === 'break') {
+          statusBadge.className = 'inline-flex items-center gap-gutter-xs bg-warning-container text-on-warning-container rounded-full px-gutter-sm py-gutter-xs shrink-0';
+          statusBadge.innerHTML = '<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">coffee</span><span class="font-label text-label-md" data-design-text-token="label-md">On Break</span>';
+          breakIcon.textContent = 'play_arrow';
+          breakLabel.textContent = 'Resume Shift';
+        }
+      }
+
+      primaryBtn.addEventListener('click', function () {
+        var t = currentTimeStr();
+        if (state === 'out') {
+          state = 'in';
+          elapsedSeconds = 0;
+          timerEl.textContent = '00:00:00';
+          clockinEl.textContent = t;
+          startTimer();
+          addLogEntry('Clocked In', 'HQ Northgate Zone • 12m GPS', 'login', t);
+        } else {
+          state = 'out';
+          stopTimer();
+          addLogEntry('Clocked Out', 'HQ Northgate Zone • Shift ended', 'logout', t);
+        }
+        renderState();
+      });
+
+      breakBtn.addEventListener('click', function () {
+        var t = currentTimeStr();
+        if (state === 'in') {
+          state = 'break';
+          stopTimer();
+          addLogEntry('Break Started', 'Timer paused', 'coffee', t);
+        } else if (state === 'break') {
+          state = 'in';
+          startTimer();
+          addLogEntry('Shift Resumed', 'HQ Northgate Zone • Timer active', 'play_arrow', t);
+        }
+        renderState();
+      });
+
+      logToggle.addEventListener('click', function () {
+        var expanded = logToggle.getAttribute('aria-expanded') === 'true';
+        logToggle.setAttribute('aria-expanded', String(!expanded));
+        logList.hidden = expanded;
+        logChevron.textContent = expanded ? 'expand_more' : 'expand_less';
+      });
+
+      refreshGpsBtn.addEventListener('click', function () {
+        var accuracies = ['9m', '11m', '12m', '14m'];
+        var pick = accuracies[Math.floor(Math.random() * accuracies.length)];
+        gpsMeta.textContent = pick + ' accuracy • 150m radius';
+        gpsUpdated.textContent = 'Refreshed ' + currentTimeStr();
+      });
+    })();
+  </script>
+
+
+</body></html>
